@@ -7,7 +7,7 @@ Welcome to the self-service-kiosk wiki!
     * send email or create an order
   * Physical Kiosk (custom hardware)
     * Operate a machine (e.g., amusement park ride)
-    * Deliver a tangible product (e.g., RedBox)
+    * Deliver a tangible product (e.g., RedBox, ATM)
     * Provide a physical service (e.g., vision testing)
 
 # Company
