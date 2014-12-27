@@ -10,19 +10,33 @@ Welcome to the self-service-kiosk wiki!
     * Deliver a tangible product (e.g., RedBox, ATM)
     * Provide a physical service (e.g., vision testing)
 
+The point of a kiosk is empowering people to do things for themselves.
+
+The value of a kiosk primarily comes from:
+  * Location
+  * Custom hardware
+
+Software is just the cost of doing business. And should be:
+  * Reliable
+  * Cheap
+  * Flexible
+  * Secure
+
+The goal is to make kiosk software as accessible, cheap, and reliable as a blog. 
+
 # Company
+
+We want to be the WordPress of Kiosk Software.
 
 Home page: self-service-kiosk.com
   * Public Website
 
 Deployment site: self-service-kiosk.net
-  * Fronte
 
 ADMIN KIOSK
   * new-user: create an account
   * new-kiosk: create their own custom site
   * list-kiosks: show all their custom sites
   * add-page: add a display or interactive page to their site
-  * 
 
  
