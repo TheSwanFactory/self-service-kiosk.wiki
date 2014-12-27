@@ -17,16 +17,22 @@ The value of a kiosk primarily comes from:
   * Custom hardware
 
 Software is just the cost of doing business. And should be:
-  * Reliable
-  * Cheap
-  * Flexible
-  * Secure
+  1. Reliable and Secure
+  2. Simple and Accessible
+  3. Affordable
+  4. Flexible
 
 The goal is to make kiosk software as accessible, cheap, and reliable as a blog. 
 
 # Company
 
 We want to be the WordPress of Kiosk Software.
+
+## Pricing
+  * Free tier: email only, no storage, minimal configuration
+  * $9.95/month:  back-end storage
+  * $19.95/month: full monitoring and management
+  * $29.95/month: real-time alerts and SMS
 
 Home page: self-service-kiosk.com
   * Public Website
