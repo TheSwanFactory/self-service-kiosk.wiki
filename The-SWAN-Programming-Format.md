@@ -66,8 +66,61 @@ This is another key insight. Virtually every real-world data structure has both 
 
 In addition, spaces and newlines can serve as terminators.  Tabs, however, are forbidden and will throw a fatal error. :-)
 
+Comments act as whitespace, and are delimited by "# inline #" or "# end-of-line\n".
+
 #### Identifiers
 
 Everything else is just an identifier.  A sequence of identifiers is an expression.
 
 That is it. That is the entire data format. Everything is just particular types of identifiers.
+
+### Examples
+
+Using ";" for the input prompt and "#" for the output prompt.
+
+#### Names vs. Values
+
+Numbers are just special identifiers recognized by the runtime.
+
+; 1
+# 1
+
+Names (setters) begin with a '.', and set a property with that label.
+
+; .p 42;
+
+Labels by themselves return that value.
+
+; p
+# 42
+
+#### Aggregates
+
+Dictionary
+; [.x 1; .y 2;]
+# [.x 1; .y 2;]
+
+Array
+; [1, 2, 3]
+# [1, 2, 3]
+
+Composite
+; [.name "weights"; 85, 110, 165]
+# [.name "weights"; 85, 110, 165]
+
+Internal Reference
+; .numbers [.min 3; .max 9; min, max]
+# [.min 3; .max 9; min, max]
+
+External Reference
+; numbers .min
+# 3  # Applying a name to a dict returns the value of that property
+# The space before '.min' is option, but emphasizes this is just another expression
+
+Binary Operators
+; [.mean 12; .deviation 3; mean .- deviation, mean .+ deviation]
+# [.mean 12; .deviation 3; 9, 15]
+# Math operators are just properties on number values (like in Ruby)
+# The '.' can be omitted on non-alphanumeric properties as syntactic sugar
+
+In other words, this is a Plist with expressions.  And our hypothesis is that this is all you need to do programming.
