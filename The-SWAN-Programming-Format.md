@@ -5,6 +5,7 @@
 
 The SWAN Format is an alternative to traditional programming languages.  It has:
 - No grammar
+- No operator precedence
 - No keywords
 - No globals
 - No reserved words
