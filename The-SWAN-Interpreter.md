@@ -91,11 +91,10 @@ name_syntax = new SyntaxElement {
   out_type: 'NameToken'
 }
 
-DIGITS = '0123456789'
 number_syntax = new SyntaxElement {
   type: 'NumberSyntax'
-  match: DIGITS
-  while: DIGITS
+  match: '0123456789'
+  while: 'NumberSyntax'
   out_type: 'NumberToken'
 }
 ```
