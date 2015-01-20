@@ -38,8 +38,8 @@ syntax_config = require 'syntax-config'
 syntax_out = new Swan.World { }
 syntax = new Swan.Syntax syntax_out
 syntax.config syntax_config
-syntax.do('.')
-syntax.do('p') 
+syntax.do(new Swan.Char '.')
+syntax.do(new Swan.Char 'p') 
 expect syntax_out, [
  {type: 'NameSyntax', body: '.'}
  {type: 'IdentifierSyntax', body: 'p'}
