@@ -19,7 +19,11 @@ Instead, it has a robust runtime built around:
 - Symmetry of Code and Data (homoiconicity) 
 - Explicit State Management (why instruction sets are evil)
 
+### The Approach
+
 The syntax is thus just a thin veneer on top of the semantics, rather than vice versa.
+
+We built our syntax and runtime together to allow a very elegant and efficient way of performing evaluation.  It sounds crazy, but it should make sense by the time we're done.
 
 ### Our Philosophy
 
@@ -31,3 +35,29 @@ Examples:
 - copy-on-write semantics
 
 Right now, you either must worry about certain things all the time (i.e., when doing assembly) or can never worry about them at all (e.g., in a high-level language).
+
+### The Format
+
+The SWAN Format is a variation on the ASCII Property List popularized by NeXTSTEP and now used by Java, JSON, etc. This is basically what we did in rudimentary form with CSON files in The Hour of NODE.
+
+In a traditional Property List, there are separate entities for, e.g.:
+- dictionary
+- array
+- string
+- number
+- etc.
+
+#### Aggregates
+
+In SWAN, there are three basic aggregates, which function as both dictionaries and arrays:
+- Lazy evaluation: "{ closure }"
+- Boxed expressions: "[ tuple ]"
+- Unboxed expressions: "( group )"
+
+#### Separators
+
+There are two different separators used to separate elements of those aggregates:
+- non-enumerable: "statement ;" # dictionary-ish
+- enumerale:      "expression ,"     # array-ish
+
+This is another key insight. Virtually every real-world data structure has both a header of named properties and a variable-length list or tree of anonymous items (e.g., TCP, HTTP, HTML, etc.).  
