@@ -1,9 +1,12 @@
+# The SWAN Programming Format
+## Coding Without Language
+
 The SWAN Format is an alternative to traditional programming languages.  It has:
-- no grammar
-- no keywords
-- no globals
-- no reserved words
-- no special forms
+- No grammar
+- No keywords
+- No globals
+- No reserved words
+- No special forms
 
 Instead, it has a robust runtime built around:
 - Ubiquitous Scope (inheritance)
