@@ -4,7 +4,7 @@
 
 In SWAN, we view everything as an expression.  This includes the way we handle lexing and parsing or language.
 
-# Evaluation
+## Evaluation
 
 The basic evaluation rule is the fold:
 
@@ -16,9 +16,9 @@ which is evaluated as;
 
 Note that all values are callable, so this is well-defined for any sequence.
 
-# Lexing
+## Pipeline
 
-The lexing pipeline is:
+The pipeline is:
 
 1. Take a JavaScript String
 2. Wrap in a Swan.String
@@ -26,6 +26,8 @@ The lexing pipeline is:
 4. Each Char is fed into a "Characterizer" which assigns it a type
 5. Those are then 'folded' as an expression
 6. Which emits a series of characterized Tokens
+7. Which are grouped into Expressions
+8. Which are evaluated to produce Values
 
 ## Lexer Example
 ```
