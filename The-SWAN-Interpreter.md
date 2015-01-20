@@ -93,7 +93,7 @@ name_syntax = new SyntaxElement {
 
 number_syntax = new SyntaxElement {
   type: 'NumberSyntax'
-  match: /0123456789/
+  match: /[0-9]/
   while: 'NumberSyntax'
   out_type: 'NumberToken'
 }
