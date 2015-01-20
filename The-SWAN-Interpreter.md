@@ -98,3 +98,6 @@ number_syntax = new SyntaxElement {
   out_type: 'NumberToken'
 }
 ```
+
+The first element to add is probably InvalidElement, which is thrown if no match is found.
+Or if it matches TAB which is always illegal!!!
