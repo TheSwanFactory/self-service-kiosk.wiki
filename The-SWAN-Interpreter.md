@@ -27,15 +27,39 @@ The lexing pipeline is:
 5. Those are then 'folded' as an expression
 6. Which emits a series of characterized Tokens
 
-## Example
+## Lexer Example
 ```
-out = new Swan.World { }
-lexer = new Swan.Lexer env
+lex_out = new Swan.World { }
+lexer = new Swan.Lexer lex_out
 s = new Swan.String ".p 1"
 s.each lexer
-expect out.debug(), [
-  {type: 'NameToken', value: 'p'}
-  {type: 'Whitespace', value ' '}
-  {type: 'Number', value '1'}
+expect lex_out.debug(), [
+  {type: 'NameToken', body: 'p'}
+  {type: 'Whitespace', body: ' '}
+  {type: 'NumberToken', body: '1'}
+]
+```
+
+## Parser Example
+```
+parse_out = new Swan.World { }
+parser = new Swan.Parser parse_out
+lex_out.each parser
+expect parse_out.debug(), [
+  {type: 'Expression', body:[
+      {type: 'Name', body: 'p'}
+      {type: 'Number', body: '1'}
+    ]
+  }
+]
+```
+
+## Evaluator Example
+```
+eval_out = new Swan.World { }
+eval = new Swan.Evaluator eval_out
+parse_out.each eval
+expect eval_out, [
+  {p: 1}
 ]
 ```
