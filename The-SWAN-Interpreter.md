@@ -4,7 +4,7 @@
 
 In SWAN, we view everything as an expression.  This includes the way we handle lexing and parsing or language.
 
-## Evaluation
+# Evaluation
 
 The basic evaluation rule is the fold:
 
@@ -37,7 +37,7 @@ The key to making this work is having a elegant Syntax object into which we can 
 syntax-config = require 'syntax-config'
 syntax = new Swan.Syntax syntax-config
 expect syntax.do('.'), {type: 'NameSyntax', body: '.'}
-expect syntax.do('p'), {type: 'CharacterSyntax', body: 'p'}
+expect syntax.do('p'), {type: 'IdentifierSyntax', body: 'p'}
 ```
 Question: what happens with quoted strings?
 Answer: Inefficient, but works fine.
@@ -77,4 +77,25 @@ parse_out.each eval
 expect eval_out, [
   {p: 1}
 ]
+```
+
+# Syntax Configuration
+
+SWAN syntax consists of a series of elements.
+
+```
+name_syntax = new SyntaxElement {
+  type: 'NameSyntax'
+  match: '.'
+  while: 'IdentifierSyntax'
+  out_type: 'NameToken'
+}
+
+DIGITS = '0123456789'
+number_syntax = new SyntaxElement {
+  type: 'NumberSyntax'
+  match: DIGITS
+  while: DIGITS
+  out_type: 'NumberToken'
+}
 ```
