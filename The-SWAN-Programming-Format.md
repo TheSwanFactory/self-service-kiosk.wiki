@@ -203,7 +203,7 @@ but nil does the reverse.
 
   Note that this assumes that applying nil to anything other than a closure has no effect.
   
-  ### Dataflow Operators
+### Dataflow Operators
   
   We use '|' for map, in homage to the UNIX pipeline.
   
