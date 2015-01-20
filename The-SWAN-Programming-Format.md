@@ -96,27 +96,27 @@ Labels by themselves return that value.
 
 #### Aggregates
 
-Dictionary
+##### Dictionary
 
     ; [.x 1; .y 2;]
     # [.x 1; .y 2;]
 
-Array
+##### Array
 
     ; [1, 2, 3]
     # [1, 2, 3]
 
-Composite
+##### Composite
 
     ; [.name "weights"; 85, 110, 165]
     # [.name "weights"; 85, 110, 165]
 
-Internal Reference
+##### Internal Reference
 
     ; .numbers [.min 3; .max 9; min, max]
     # [.min 3; .max 9; min, max]
 
-External Reference
+##### External Reference
     
     ; numbers .min
     # 3  
@@ -124,7 +124,7 @@ External Reference
 Applying a name to a dict returns the value of that property.
 The space before '.min' is option, but emphasizes that this is just another expression
 
-Binary Operators
+##### Binary Operators
 
     ; [.mean 12; .deviation 3; mean .- deviation, mean .+ deviation]
     # [.mean 12; .deviation 3; 9, 15]
