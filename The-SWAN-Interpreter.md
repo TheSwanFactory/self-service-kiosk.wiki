@@ -34,20 +34,27 @@ The pipeline is:
 The key to making this work is having a elegant Syntax object into which we can easily plug different syntactic Elements that know how they should be Lexed, Parsed, and Evaluated.
 
 ```
-syntax-config = require 'syntax-config'
-syntax = new Swan.Syntax syntax-config
-expect syntax.do('.'), {type: 'NameSyntax', body: '.'}
-expect syntax.do('p'), {type: 'IdentifierSyntax', body: 'p'}
+syntax_config = require 'syntax-config'
+syntax_out = new Swan.World { }
+syntax = new Swan.Syntax syntax_out
+syntax.config syntax_config
+syntax.do('.')
+syntax.do('p') 
+expect syntax_out, [
+ {type: 'NameSyntax', body: '.'}
+ {type: 'IdentifierSyntax', body: 'p'}
+]
 ```
 Question: what happens with quoted strings?
 Answer: Inefficient, but works fine.
 
 ## Lexer Example
 ```
-lex_out = new Swan.World { }
+lex_out = new Swan.World {}
 lexer = new Swan.Lexer lex_out
+syntax_pipe = new Swan.Syntax lexer # uses default syntax
 s = new Swan.String ".p 1"
-s.each lexer
+s.each syntax_pipe
 expect lex_out.debug(), [
   {type: 'NameToken', body: 'p'}
   {type: 'Whitespace', body: ' '}
