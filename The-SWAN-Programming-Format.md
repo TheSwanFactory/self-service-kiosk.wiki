@@ -94,6 +94,11 @@ Labels by themselves return that value.
     ; p
     # 42
 
+Which are visible in child scopes:
+
+    ; [p]
+    # [42]
+
 ## Properties
 
 ### Dictionary
@@ -163,7 +168,7 @@ This is also used as boolean false (but not zero).
 
 ### Arguments
 
-Use '_' as the anonymous argument.
+Use '_' as the anonymous argument:
 
     ; .square {_ * _};
     ; square 3
@@ -171,6 +176,7 @@ Use '_' as the anonymous argument.
 
 When you apply something to a closure, it actually inserts that value above it
 in the hierarchy before it is evaluated.
+That is, '_' is actually 'super', which means we can define scoped properties.
 
     ; .mag {(x*x) + (y*y)};
     ; mag (.x 1, .y 2)
@@ -205,8 +211,11 @@ but nil does the reverse.
   
 ### Dataflow Operators
   
-  We use '|' for map, in homage to the UNIX pipeline.
+We use '|' for map, in homage to the UNIX pipeline.
   
       ; [1, 2, 3] | { _ + 1 }
       # [2, 3, 4]
       
+TBD:
+ - '&' for reduce (fold)
+ - '<-' for import
