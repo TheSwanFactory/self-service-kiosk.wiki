@@ -60,4 +60,14 @@ There are two different separators used to separate elements of those aggregates
 - non-enumerable: "statement ;" # dictionary-ish
 - enumerale:      "expression ,"     # array-ish
 
-This is another key insight. Virtually every real-world data structure has both a header of named properties and a variable-length list or tree of anonymous items (e.g., TCP, HTTP, HTML, etc.).  
+This is another key insight. Virtually every real-world data structure has both a header of named properties and a variable-length list or tree of anonymous items (e.g., TCP, HTTP, HTML, etc.).
+
+#### Whitespace
+
+In addition, spaces and newlines can serve as terminators.  Tabs, however, are forbidden and will throw a fatal error. :-)
+
+#### Identifiers
+
+Everything else is just an identifier.  A sequence of identifiers is an expression.
+
+That is it. That is the entire data format. Everything is just particular types of identifiers.
