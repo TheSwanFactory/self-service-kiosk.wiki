@@ -86,14 +86,14 @@ SWAN syntax consists of a series of elements.
 ```
 name_syntax = new SyntaxElement {
   type: 'NameSyntax'
-  match: '.'
+  match: ['.']
   while: 'IdentifierSyntax'
   out_type: 'NameToken'
 }
 
 number_syntax = new SyntaxElement {
   type: 'NumberSyntax'
-  match: /[0-9]/
+  match: '0123456789'.split('')
   while: 'NumberSyntax'
   out_type: 'NumberToken'
 }
